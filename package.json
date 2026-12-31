@@ -1,0 +1,41 @@
+{
+  "name": "countersign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo: an MCP server where an AI assistant can ask for an order and only a person can sign it",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "npm install && npm run build && npm run db && wrangler pages dev --port 8788",
+    "db": "wrangler d1 migrations apply countersign --local",
+    "build": "tsc --noEmit && vite build && vite build --mode worker",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "deploy": "npm run build && wrangler d1 migrations apply countersign --remote && wrangler pages deploy --branch main",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "^6.0.2",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

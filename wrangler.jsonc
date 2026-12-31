@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "countersign",
+  "compatibility_date": "2026-12-17",
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "countersign",
+      "database_id": "68561325-0ae2-4c5e-b65c-7eed5c7d9b62", // the live demo; yours comes from `wrangler d1 create countersign`
+      "migrations_dir": "migrations"
+    }
+  ]
+}
