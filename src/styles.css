@@ -1,0 +1,570 @@
+/* A carbon copy order pad: blue ink, a canary sheet that waits, a pink copy once it is signed. */
+:root {
+  --ink: #23318c;
+  --deep: #141d5c;
+  --paper: #fff;
+  --pale: #eef1fd;
+  --line: #bcc5ee;
+  --soft: #4a559c;
+  --canary: #ffe26a;
+  --pink: #ffc4d6;
+  --red: #b3123b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--deep);
+  font:
+    1rem/1.5 'Libre Franklin Variable',
+    sans-serif;
+  accent-color: var(--ink);
+  caret-color: var(--ink);
+}
+
+::selection {
+  background: var(--canary);
+  color: var(--deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+pre {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+
+code,
+pre {
+  font:
+    0.875rem/1.5 ui-monospace,
+    'Cascadia Mono',
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+/* The assistant's side */
+
+.assistant {
+  max-width: 58rem;
+  padding: 1.5rem clamp(1.25rem, 4vw, 4rem) 3.5rem;
+}
+
+.demo {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+header {
+  margin: 2.5rem 0 3rem;
+}
+
+h1 {
+  color: var(--ink);
+  font-size: clamp(2.75rem, 8vw, 5.25rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+header p {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+h2 {
+  font-size: 1.375rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.hint {
+  margin-top: 0.25rem;
+}
+
+.assistant .hint {
+  color: var(--soft);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+}
+
+.tools button {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: none;
+  font-weight: 600;
+}
+
+.tools button:hover {
+  border-color: var(--ink);
+}
+
+.tools button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.tools small {
+  color: var(--soft);
+  font-weight: 450;
+}
+
+.tools [aria-pressed='true'] small {
+  color: #d5dbff;
+}
+
+.panel {
+  margin-top: 1.5rem;
+}
+
+.panel > p {
+  max-width: 44rem;
+}
+
+.panel > p code {
+  margin-right: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  background: var(--pale);
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 1.5rem;
+  align-items: end;
+  margin-top: 1.25rem;
+}
+
+label > span {
+  display: block;
+  font-weight: 600;
+}
+
+label > span::first-letter {
+  text-transform: uppercase;
+}
+
+label small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+input:not([type='checkbox']) {
+  width: 100%;
+  height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--soft);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.check {
+  display: flex;
+  gap: 0.75rem;
+  align-items: start;
+  min-height: 2.75rem;
+}
+
+.check input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.1rem 0 0;
+}
+
+.run {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 650;
+}
+
+.run:hover {
+  background: var(--deep);
+}
+
+.result {
+  margin-top: 1.75rem;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+th::first-letter {
+  text-transform: uppercase;
+}
+
+.number {
+  text-align: right;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+.next {
+  padding: 1rem 1.25rem;
+  background: var(--canary);
+}
+
+.problem {
+  color: var(--red);
+  font-weight: 600;
+}
+
+details {
+  margin-top: 0.75rem;
+}
+
+summary {
+  width: fit-content;
+  padding: 0.6rem 0;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details h3 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.9375rem;
+}
+
+pre {
+  max-height: 20rem;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--pale);
+  scrollbar-color: var(--line) transparent;
+}
+
+.connect {
+  max-width: 58rem;
+  padding: 0 clamp(1.25rem, 4vw, 4rem) 3rem;
+}
+
+.connect h2 {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.connect > p {
+  max-width: 44rem;
+  margin-top: 0.5rem;
+}
+
+.connect div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.connect code {
+  padding: 0.7rem 0.9rem;
+  background: var(--pale);
+  overflow-wrap: anywhere;
+}
+
+.connect button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.connect button:hover {
+  background: var(--pale);
+}
+
+.connect .credit {
+  margin-top: 2.5rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* The person's side */
+
+.book {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  grid-row: span 2;
+  padding: 1.5rem clamp(1.25rem, 2.5vw, 2.5rem) 3rem;
+  background: var(--ink);
+  color: #fff;
+  scroll-margin-top: 0;
+}
+
+.book:focus {
+  outline: none;
+}
+
+.book .hint {
+  margin-top: -1rem;
+  color: #d5dbff;
+}
+
+.book :focus-visible {
+  outline-color: var(--deep);
+}
+
+.slip {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: var(--canary);
+  color: var(--deep);
+  /* The torn edge of the pad: a row of small holes at the top. */
+  mask: radial-gradient(circle at 50% 0, transparent 4px, #000 4.5px) 0 0 / 14px 100% repeat-x;
+}
+
+.slip.signed {
+  background: var(--pink);
+}
+
+.slip.declined,
+.slip.blank {
+  background: var(--pale);
+}
+
+.slip h3 {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.slip h3 span {
+  font-variant-numeric: tabular-nums;
+}
+
+.what {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.what strong {
+  margin-right: 0.15rem;
+  font-size: 2.25rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.declined .what {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  font-size: 0.9375rem;
+}
+
+dd {
+  overflow-wrap: anywhere;
+}
+
+dt {
+  color: #3a4488;
+}
+
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.choice button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--deep);
+  border-radius: 3px;
+  background: none;
+  font-weight: 650;
+}
+
+.choice button:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+.choice .sign {
+  flex: 1;
+  background: var(--deep);
+  color: #fff;
+}
+
+.choice .sign:hover {
+  background: var(--ink);
+}
+
+.signature {
+  margin-top: 1rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.875rem;
+}
+
+.signed .signature {
+  position: relative;
+  margin-top: 2.75rem;
+}
+
+.signature svg {
+  position: absolute;
+  bottom: 1.35rem;
+  left: 0.5rem;
+  width: 9.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signature path {
+  stroke-dasharray: 1;
+  animation: sign 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes sign {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.left {
+  margin-top: auto;
+  color: #d5dbff;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 60rem) {
+  main {
+    grid-template: auto / minmax(0, 1fr);
+  }
+
+  header {
+    margin: 1.75rem 0 2.25rem;
+  }
+
+  .book {
+    grid-row: auto;
+    padding-block: 2rem;
+  }
+
+  .connect h2 {
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .signature path {
+    animation: none;
+  }
+}
